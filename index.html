@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI SOLUTION SANKARAKHOL — Computer Learning Point & CBT Exam Hub</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0f172a',
+              indigo: '#1e1b4b',
+              blue: '#1d4ed8',
+              saffron: '#f59e0b',
+              emerald: '#10b981',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+    /* Custom subtle grid pattern for hero */
+    .hero-pattern {
+      background-image: radial-gradient(rgba(99, 102, 241, 0.14) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .dark .hero-pattern {
+      background-image: radial-gradient(rgba(129, 140, 248, 0.12) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 antialiased selection:bg-amber-500 selection:text-white">
+
+  <!-- Toast / Notification Banner (Replaces alert()) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-indigo-950 text-indigo-100 text-xs sm:text-sm py-2 px-4 border-b border-indigo-800/60">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-1 text-center sm:text-left">
+      <div class="flex items-center justify-center sm:justify-start gap-2">
+        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500 text-slate-950 uppercase tracking-wide">New Batch</span>
+        <span>PGDCA, DCA &amp; Mission Odisha Police CBT Test Series Admissions Open at Sankarakhol!</span>
+      </div>
+      <a href="#cbt-demo" class="text-amber-400 hover:text-amber-300 font-semibold underline underline-offset-2 shrink-0">
+        Try Free Online CBT Demo &rarr;
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand Logo & Identity -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-indigo-700 via-blue-700 to-indigo-900 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+            <!-- Computer + AI Node SVG Icon -->
+            <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2.5" />
+              <path d="M8 21h8M12 17v4" />
+              <path d="M9 10l2 2 4-4" stroke="#34d399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-base sm:text-lg tracking-tight text-slate-900 dark:text-white leading-tight">
+              AI SOLUTION <span class="text-blue-700 dark:text-amber-400">SANKARAKHOL</span>
+            </div>
+            <div class="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+              Computer Learning Point &amp; CBT Exam Hub
+            </div>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+          <a href="#courses" class="hover:text-blue-700 dark:hover:text-amber-400 transition-colors">Courses</a>
+          <a href="#cbt-demo" class="hover:text-blue-700 dark:hover:text-amber-400 transition-colors flex items-center gap-1.5">
+            <span>CBT Mock Tests</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          </a>
+          <a href="#study-hub" class="hover:text-blue-700 dark:hover:text-amber-400 transition-colors">Study Hub &amp; Notice</a>
+          <a href="#facilities" class="hover:text-blue-700 dark:hover:text-amber-400 transition-colors">Facilities</a>
+          <a href="#contact" class="hover:text-blue-700 dark:hover:text-amber-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle + Enroll CTA + Mobile Hamburger -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Eye-Care / Dark Mode Toggle -->
+          <button id="themeToggle" type="button" aria-label="Toggle Eye-Care Dark Mode"
+            class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-100/80 dark:bg-slate-800 text-slate-700 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors"
+            title="Toggle Eye-Care Dark Mode">
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+
+          <!-- Enroll CTA Button -->
+          <a href="#admission-form"
+            class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-semibold text-sm shadow-sm transition-all">
+            <span>Enroll / Enquiry</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu"
+            class="lg:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 pt-3 pb-5 space-y-2">
+      <a href="#courses" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Courses &amp; Diplomas</a>
+      <a href="#cbt-demo" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 text-blue-700 dark:text-amber-400">CBT Mock Test Simulator</a>
+      <a href="#study-hub" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Study Hub &amp; Notice Board</a>
+      <a href="#facilities" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Lab Facilities</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800">Location &amp; Contact</a>
+      <div class="pt-2">
+        <a href="#admission-form" class="mobile-nav-link block text-center w-full py-3 rounded-xl bg-blue-700 dark:bg-amber-500 text-white dark:text-slate-950 font-bold text-sm">
+          Book Free Demo / Enquire Now
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden hero-pattern pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/80 dark:border-slate-800">
+    <!-- Decorative Blurs -->
+    <div class="pointer-events-none absolute -top-24 -left-24 w-80 h-80 rounded-full bg-blue-500/10 blur-3xl"></div>
+    <div class="pointer-events-none absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 dark:bg-indigo-950/90 border border-blue-200 dark:border-indigo-800 text-blue-800 dark:text-indigo-200 text-xs sm:text-sm font-semibold">
+            <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd" />
+            </svg>
+            <span>Sankarakhol, Kandhamal District, Odisha</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Master <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-indigo-600 dark:from-amber-400 dark:to-amber-300">Digital Skills</span> &amp; Crack Odisha Govt. <span class="underline decoration-emerald-500 decoration-4 underline-offset-4">CBT Exams</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Welcome to <strong class="text-slate-900 dark:text-white">AI SOLUTION SANKARAKHOL</strong> — Kandhamal’s trusted Computer Learning Point &amp; Competitive Exam Hub. Get certified in <strong>PGDCA, DCA &amp; Tally Prime</strong> or practice real-time <strong>Offline &amp; Online CBT Mock Tests</strong> for Odisha Police, OPSC ASO, OSSSC &amp; OSSC.
+          </p>
+
+          <!-- Key Highlights Pills -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 pt-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Offline &amp; Online CBT Lab
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-blue-600"></span> PGDCA / DCA / Tally GST
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm font-medium shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span> Mission Odisha Police &amp; OSSSC
+            </span>
+          </div>
+
+          <!-- Dual Action Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <a href="#courses"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm sm:text-base shadow-lg shadow-blue-700/25 transition-all">
+              <span>Explore Courses</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </a>
+            <a href="#cbt-demo"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm sm:text-base shadow-lg shadow-amber-500/20 transition-all">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Try Free CBT Demo</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Hero Visual Card (Interactive CBT & Lab Snapshot) -->
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+            <!-- Top Window Bar -->
+            <div class="bg-indigo-950 px-4 py-3 flex items-center justify-between text-white">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                <span class="ml-2 text-xs font-semibold text-indigo-200 tracking-wide">AI-CBT Exam Portal v2.6</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">LIVE AT LAB</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-5">
+              <!-- Active Batches Highlight -->
+              <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/50">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold shrink-0">
+                  CBT
+                </div>
+                <div>
+                  <h3 class="font-bold text-sm text-slate-900 dark:text-white">Mission Odisha Police &amp; OSSSC Test Series</h3>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Real TCS-iON / OSSC interface simulation with Odia &amp; English bilingual support and instant rank analysis.</p>
+                </div>
+              </div>
+
+              <!-- Quick Course Tracks -->
+              <div class="space-y-2.5">
+                <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Popular Tracks at Sankarakhol</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+                    <div class="text-xs font-bold text-blue-700 dark:text-blue-400">1 Year Diploma</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">PGDCA</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Govt. Job Valid</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+                    <div class="text-xs font-bold text-emerald-600 dark:text-emerald-400">6 Months</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">DCA &amp; Office</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">100% Practical</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+                    <div class="text-xs font-bold text-amber-600 dark:text-amber-400">3 Months</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">Tally Prime</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">With GST Filing</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
+                    <div class="text-xs font-bold text-purple-600 dark:text-purple-400">Exam Prep</div>
+                    <div class="font-bold text-sm text-slate-900 dark:text-white mt-0.5">OPSC / OSSC</div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Weekly Mock Tests</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom CTA inside Card -->
+              <div class="pt-1 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+                <div class="text-xs text-slate-500 dark:text-slate-400">
+                  Morning &amp; Evening Batches Available
+                </div>
+                <a href="#admission-form" class="text-xs font-bold text-blue-700 dark:text-amber-400 hover:underline">
+                  Book Free Demo &rarr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Key Stats Bar -->
+  <section class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">1:1 Desktops</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Practical CBT Lab</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">ISO Verified</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Certified Courses</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">Every Sunday</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Weekly CBT Mock Tests</div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
+          <div class="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-lg sm:text-xl text-slate-900 dark:text-white">Odia &amp; English</div>
+            <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Dedicated Mentorship</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses & Programs Section -->
+  <section id="courses" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300">
+          Career &amp; Exam Programs
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Courses &amp; Competitive Exam Batches
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Practical job-oriented computer diplomas and structured CBT exam preparation tailored for students of Sankarakhol and Kandhamal.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mt-8 mb-10" role="tablist" aria-label="Course Categories">
+        <button type="button" data-filter="all"
+          class="filter-btn active px-5 py-2.5 rounded-xl text-sm font-bold bg-blue-700 text-white shadow-sm transition-all">
+          All Programs (6)
+        </button>
+        <button type="button" data-filter="computer"
+          class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all">
+          Computer Courses (4)
+        </button>
+        <button type="button" data-filter="competitive"
+          class="filter-btn px-5 py-2.5 rounded-xl text-sm font-bold bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 hover:border-blue-500 transition-all">
+          Competitive Exam Prep (2)
+        </button>
+      </div>
+
+      <!-- Course Cards Grid -->
+      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Course 1: PGDCA -->
+        <article data-category="computer" class="course-card flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-lg hover:border-blue-400 dark:hover:border-amber-500/60 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-50 dark:bg-blue-950/80 text-blue-700 dark:text-blue-300">Computer Diploma</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Duration: 1 Year</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">PGDCA</h3>
+            <p class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">Post Graduate Diploma in Computer Application</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Comprehensive 1-year diploma accepted for Odisha Govt. clerical, RI/ARI, Amin, and Junior Assistant recruitments.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Eligibility:</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">Graduation (Any Stream)</span>
+              </div>
+              <div>
+                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">Key Modules:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">MS Office &amp; Access</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HTML/CSS</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">C / Python Basics</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Tally &amp; Internet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="selectCourseForEnquiry('PGDCA (1 Year)')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-white dark:hover:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Enquire Now</span>
+            <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Course 2: DCA -->
+        <article data-category="computer" class="course-card flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-lg hover:border-blue-400 dark:hover:border-amber-500/60 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300">Most Popular</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Duration: 6 Months</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">DCA</h3>
+            <p class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">Diploma in Computer Application</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Essential 6-month foundation course covering office automation, Windows OS, internet operations, and practical computer literacy.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Eligibility:</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">10th / +2 Pass or Appearing</span>
+              </div>
+              <div>
+                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">Key Modules:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">IT Fundamentals</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Word, Excel, PPT</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Email &amp; Cyber Safety</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Odia/Eng Typing</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="selectCourseForEnquiry('DCA (6 Months)')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-white dark:hover:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Enquire Now</span>
+            <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Course 3: Tally Prime & GST -->
+        <article data-category="computer" class="course-card flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-lg hover:border-blue-400 dark:hover:border-amber-500/60 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-amber-50 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300">Accounting &amp; Tax</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Duration: 3 Months</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Tally Prime &amp; GST</h3>
+            <p class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">Computerized Financial Accounting &amp; Taxation</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Learn real-world business accounting, inventory management, e-Way bills, and GST return preparation for private &amp; commercial jobs.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Eligibility:</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">+2 / Commerce &amp; Non-Commerce</span>
+              </div>
+              <div>
+                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">Key Modules:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Voucher &amp; Ledger</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CGST/SGST/IGST</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Payroll &amp; Banking</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Balance Sheet</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="selectCourseForEnquiry('Tally Prime & GST (3 Months)')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-white dark:hover:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Enquire Now</span>
+            <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Course 4: MS Office, Typing & Digital Seva Essentials -->
+        <article data-category="computer" class="course-card flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-lg hover:border-blue-400 dark:hover:border-amber-500/60 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300">Skill Booster</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Duration: 2 Months</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">MS Office, Typing &amp; Digital Seva</h3>
+            <p class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">Practical Office &amp; e-District Citizen Services</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Fast-track practical training for Govt. Skill Tests (Excel/Word), high-speed typing, and operating CSC / Mo Seba Kendra portals.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Eligibility:</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">Open to All Students</span>
+              </div>
+              <div>
+                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">Key Modules:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Advanced Excel</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">35+ WPM Typing</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">e-District / Online Forms</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AI Tools Basics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="selectCourseForEnquiry('MS Office, Typing & Digital Seva (2 Months)')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-white dark:hover:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Enquire Now</span>
+            <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Course 5: Mission Odisha Police (Constable & SI) -->
+        <article data-category="competitive" class="course-card flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border-2 border-amber-400/80 dark:border-amber-500/70 p-6 shadow-md hover:shadow-xl transition-all relative">
+          <div class="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[11px] font-extrabold uppercase tracking-wide shadow-xs">
+            Mission Batch
+          </div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-rose-50 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300">Competitive Exam</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Batch + CBT Series</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">Mission Odisha Police</h3>
+            <p class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">Odisha Police Constable &amp; SI Written + CBT Prep</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Dedicated classroom coaching plus 30+ full-length Computer-Based Tests modeled on the latest Odisha Police Selection Board pattern.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Eligibility:</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">+2 (Constable) / Grad (SI)</span>
+              </div>
+              <div>
+                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">Key Modules:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Odisha GK &amp; Current Affairs</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Reasoning &amp; Math</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Computer Awareness</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Odia &amp; English</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="selectCourseForEnquiry('Mission Odisha Police (Constable & SI) + CBT')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Join Mission Batch</span>
+            <span>&rarr;</span>
+          </button>
+        </article>
+
+        <!-- Course 6: OPSC ASO / OSSSC / OSSC Combined Exam Batch -->
+        <article data-category="competitive" class="course-card flex flex-col justify-between bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-xs hover:shadow-lg hover:border-blue-400 dark:hover:border-amber-500/60 transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-lg text-xs font-bold bg-purple-50 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300">Odisha Govt. Exams</span>
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-lg">Foundation + Test Series</span>
+            </div>
+            <h3 class="text-xl font-extrabold text-slate-900 dark:text-white">OPSC ASO / OSSSC / OSSC</h3>
+            <p class="text-xs font-semibold text-blue-700 dark:text-amber-400 mt-0.5">Combined Exam Batch (RI, ARI, Amin, CGL, SSB)</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed">
+              Structured preparation for OSSSC CRE, OSSC CGL, OPSC ASO &amp; SSB Odisha with weekly CBT mock tests and computer skill test practice.
+            </p>
+            <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-800 space-y-2 text-xs">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Eligibility:</span>
+                <span class="font-semibold text-slate-800 dark:text-slate-200">+2 / Graduation Aspirants</span>
+              </div>
+              <div>
+                <span class="text-slate-500 dark:text-slate-400 block mb-1.5">Key Modules:</span>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GS &amp; Odisha History</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Arithmetic &amp; DI</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Computer Practical</span>
+                  <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PYQ Analysis</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button type="button" onclick="selectCourseForEnquiry('OPSC ASO / OSSSC / OSSC Combined Batch')"
+            class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-white dark:hover:text-slate-950 font-bold text-sm transition-colors flex items-center justify-center gap-2">
+            <span>Enquire Now</span>
+            <span>&rarr;</span>
+          </button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive CBT Mock Test Showcase & Working 5-Question Demo -->
+  <section id="cbt-demo" class="py-16 sm:py-20 bg-indigo-950 text-white relative overflow-hidden">
+    <div class="pointer-events-none absolute inset-0 opacity-10" style="background-image: radial-gradient(#fbbf24 1px, transparent 1px); background-size: 28px 28px;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+      <!-- Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            Real Exam Experience at Sankarakhol
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+            Interactive CBT Mock Test Simulator
+          </h2>
+          <p class="text-sm sm:text-base text-indigo-200">
+            Don't let exam-day computer anxiety hold you back! Experience how our Sankarakhol CBT Lab works with this <strong>live 5-question sample test</strong> on Computer Basics &amp; Odisha GK.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3 text-xs">
+          <div class="px-3.5 py-2 rounded-xl bg-indigo-900/90 border border-indigo-700/80">
+            <span class="text-indigo-300 block">Marking Scheme</span>
+            <span class="font-bold text-emerald-400">+1.00 Correct | Instant Explanation</span>
+          </div>
+          <div class="px-3.5 py-2 rounded-xl bg-indigo-900/90 border border-indigo-700/80">
+            <span class="text-indigo-300 block">Lab Mode</span>
+            <span class="font-bold text-amber-300">Offline LAN &amp; Online Cloud</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CBT Simulator Console -->
+      <div class="bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-indigo-800 overflow-hidden">
+        <!-- CBT Top Status Bar -->
+        <div class="bg-slate-900 text-white px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-blue-600 text-xs font-bold">DEMO CBT-01</span>
+            <span class="text-xs sm:text-sm font-semibold text-slate-200">Odisha Police &amp; OSSSC Computer + GK Mini Test</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-mono bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+              <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 6v6l4 2" />
+              </svg>
+              <span id="cbtTimer" class="font-bold text-amber-400">05:00</span>
+            </div>
+            <button type="button" onclick="resetCBT()" class="text-xs font-semibold text-slate-300 hover:text-white underline">
+              Restart Test
+            </button>
+          </div>
+        </div>
+
+        <!-- CBT Main Body -->
+        <div id="cbtQuizBody" class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Question Area (Left 8 cols) -->
+          <div class="lg:col-span-8 p-5 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800">
+            <div>
+              <!-- Question Meta -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span id="qNumberBadge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-lg bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300">
+                  Question 1 of 5
+                </span>
+                <span id="qCategoryBadge" class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  Subject: Computer Fundamentals
+                </span>
+              </div>
+
+              <!-- Question Prompt -->
+              <h3 id="questionText" class="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-6">
+                Loading question...
+              </h3>
+
+              <!-- Options Container -->
+              <div id="optionsContainer" class="space-y-3">
+                <!-- Populated dynamically by JS -->
+              </div>
+
+              <!-- Instant Explanation Box (Visible once answered) -->
+              <div id="explanationBox" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-sm">
+                <div class="font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-1.5 mb-1">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                  </svg>
+                  <span>Mentor Explanation:</span>
+                </div>
+                <p id="explanationText" class="text-slate-700 dark:text-slate-200 text-xs sm:text-sm leading-relaxed"></p>
+              </div>
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+              <button id="prevQBtn" type="button" onclick="navigateQuestion(-1)"
+                class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed transition-colors">
+                &larr; Previous
+              </button>
+
+              <div class="flex items-center gap-2.5">
+                <button id="nextQBtn" type="button" onclick="navigateQuestion(1)"
+                  class="px-5 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-sm font-bold transition-colors">
+                  Save &amp; Next &rarr;
+                </button>
+                <button id="submitCBTBtn" type="button" onclick="submitCBT()"
+                  class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition-colors">
+                  Submit Test
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question Palette & Legend (Right 4 cols) -->
+          <div class="lg:col-span-4 p-5 sm:p-6 bg-slate-50 dark:bg-slate-950/60 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Question Palette</h4>
+                <span id="answeredCounter" class="text-xs font-semibold text-slate-500 dark:text-slate-400">0 / 5 Answered</span>
+              </div>
+
+              <!-- Palette Buttons -->
+              <div id="questionPalette" class="grid grid-cols-5 gap-2 mb-6">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Legend -->
+              <div class="space-y-2 text-xs text-slate-600 dark:text-slate-400 border-t border-slate-200 dark:border-slate-800 pt-4">
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-md bg-emerald-600 inline-block"></span>
+                  <span>Answered (Correct)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-md bg-rose-600 inline-block"></span>
+                  <span>Answered (Needs Review)</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-md bg-blue-700 inline-block"></span>
+                  <span>Current Question</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="w-4 h-4 rounded-md bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 inline-block"></span>
+                  <span>Not Attempted</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-6 p-3.5 rounded-xl bg-blue-50 dark:bg-indigo-950/60 border border-blue-200 dark:border-indigo-800/80 text-xs text-slate-700 dark:text-indigo-200">
+              <strong>Want Full 100-Question Mock Tests?</strong> Visit AI SOLUTION SANKARAKHOL every Sunday for full-length OMR &amp; CBT exams.
+            </div>
+          </div>
+        </div>
+
+        <!-- CBT Score Summary Screen (Hidden until submitted) -->
+        <div id="cbtResultScreen" class="hidden p-6 sm:p-10 text-center space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center">
+            <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">CBT Performance Report</span>
+            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
+              You Scored <span id="finalScoreText" class="text-blue-700 dark:text-amber-400">0 / 5</span>
+            </h3>
+            <p id="resultFeedbackText" class="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto mt-2"></p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+            <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800">
+              <div id="resCorrect" class="text-xl font-extrabold text-emerald-700 dark:text-emerald-400">0</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400">Correct</div>
+            </div>
+            <div class="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800">
+              <div id="resWrong" class="text-xl font-extrabold text-rose-700 dark:text-rose-400">0</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400">Incorrect</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+              <div id="resAccuracy" class="text-xl font-extrabold text-slate-900 dark:text-white">0%</div>
+              <div class="text-xs text-slate-600 dark:text-slate-400">Accuracy</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button type="button" onclick="resetCBT()"
+              class="px-5 py-3 rounded-xl border border-slate-300 dark:border-slate-700 font-bold text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+              Retake Sample CBT
+            </button>
+            <a href="#admission-form" onclick="selectCourseForEnquiry('Sunday CBT Mock Test Series Registration')"
+              class="px-6 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-bold text-sm transition-colors">
+              Register for Full Lab CBT Series &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Study Materials & Notice Board Section -->
+  <section id="study-hub" class="py-16 sm:py-20 bg-slate-100/70 dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <!-- Left 5 Cols: Sankarakhol Notice Board -->
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden h-full flex flex-col justify-between">
+            <div>
+              <div class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 px-5 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2 font-extrabold text-base">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+                  </svg>
+                  <span>Center Notice Board</span>
+                </div>
+                <span class="text-xs font-bold bg-slate-950/15 px-2.5 py-0.5 rounded-full">Updated Weekly</span>
+              </div>
+
+              <div class="p-5 space-y-4">
+                <!-- Notice 1 -->
+                <div class="p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/60">
+                  <div class="flex items-center justify-between text-xs font-bold text-amber-800 dark:text-amber-300 mb-1">
+                    <span>UPCOMING SUNDAY MOCK TEST</span>
+                    <span>9:30 AM &amp; 2:00 PM</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white">
+                    Odisha Police Constable &amp; OSSSC Combined Free CBT Mock Test
+                  </h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                    Open to all aspirants of Sankarakhol, Chakapada &amp; Tikabali block. Register your seat at the center before Saturday 5 PM.
+                  </p>
+                </div>
+
+                <!-- Notice 2 -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                  <div class="flex items-center justify-between text-xs font-bold text-blue-700 dark:text-blue-400 mb-1">
+                    <span>NEW COMPUTER BATCH</span>
+                    <span>MON - SAT</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white">
+                    Morning (7:30 AM) &amp; Evening (4:00 PM) PGDCA / DCA Batches
+                  </h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                    Special flexible timing for college-going students (+2 &amp; +3) with 100% lab practical hours.
+                  </p>
+                </div>
+
+                <!-- Notice 3 -->
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700">
+                  <div class="flex items-center justify-between text-xs font-bold text-emerald-700 dark:text-emerald-400 mb-1">
+                    <span>SKILL TEST WORKSHOP</span>
+                    <span>EVERY SATURDAY</span>
+                  </div>
+                  <h4 class="font-bold text-sm text-slate-900 dark:text-white">
+                    OSSSC / OSSC Computer Practical &amp; Typing Speed Clinic
+                  </h4>
+                  <p class="text-xs text-slate-600 dark:text-slate-300 mt-1">
+                    Hands-on MS Word formatting, Excel formulas, and PowerPoint slide test preparation.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5">
+              <a href="#admission-form" onclick="selectCourseForEnquiry('Sunday Free Mock Test Seat Booking')"
+                class="block text-center w-full py-3 rounded-xl bg-slate-900 hover:bg-blue-700 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-bold text-sm transition-colors">
+                Reserve Seat for Sunday Mock Test &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Free Study Materials & Quick Revision Notes -->
+        <div class="lg:col-span-7 space-y-5">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+              Free Student Resources
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+              Free Study Hub &amp; Quick Revision Sheets
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">
+              Preview or download crisp revision notes prepared by AI SOLUTION SANKARAKHOL faculty for quick exam &amp; lab reference.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Resource 1 -->
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-300 text-xs font-bold">Computer Capsule</span>
+                  <span class="text-xs text-slate-400">Free Note</span>
+                </div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">100 Essential Shortcut Keys &amp; MS Office Commands</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">
+                  Must-read cheat sheet for OSSC, OSSSC, and Odisha Police Computer Awareness questions.
+                </p>
+              </div>
+              <button type="button" onclick="openNotePreview('shortcuts')"
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-slate-950 font-bold text-xs transition-colors">
+                Read &amp; Download Cheat Sheet
+              </button>
+            </div>
+
+            <!-- Resource 2 -->
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-xs font-bold">Odisha GK</span>
+                  <span class="text-xs text-slate-400">Free Note</span>
+                </div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Kandhamal &amp; Odisha Static GK Rapid Revision</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">
+                  District profile, rivers, wildlife sanctuaries, GI tags, and current Odisha Govt. schemes.
+                </p>
+              </div>
+              <button type="button" onclick="openNotePreview('odishagk')"
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-slate-950 font-bold text-xs transition-colors">
+                Read &amp; Download GK Capsule
+              </button>
+            </div>
+
+            <!-- Resource 3 -->
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">Tally &amp; GST</span>
+                  <span class="text-xs text-slate-400">Free Note</span>
+                </div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">Tally Prime Voucher Keys &amp; GST Slabs Guide</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">
+                  Quick reference for F4–F9 accounting vouchers, ledger groups, and GST tax types.
+                </p>
+              </div>
+              <button type="button" onclick="openNotePreview('tally')"
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-slate-950 font-bold text-xs transition-colors">
+                Read &amp; Download Tally Guide
+              </button>
+            </div>
+
+            <!-- Resource 4 -->
+            <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="px-2.5 py-0.5 rounded-md bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 text-xs font-bold">Exam Strategy</span>
+                  <span class="text-xs text-slate-400">Free Note</span>
+                </div>
+                <h3 class="font-bold text-base text-slate-900 dark:text-white">CBT Negative Marking &amp; Time Management Blueprint</h3>
+                <p class="text-xs text-slate-600 dark:text-slate-300 mt-1.5">
+                  How to attempt 100 questions in 90/120 minutes with high accuracy in Odisha CBT exams.
+                </p>
+              </div>
+              <button type="button" onclick="openNotePreview('strategy')"
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-blue-700 dark:bg-slate-800 dark:hover:bg-amber-500 text-slate-800 hover:text-white dark:text-slate-200 dark:hover:text-slate-950 font-bold text-xs transition-colors">
+                Read &amp; Download Strategy
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Study Note Preview Modal -->
+  <div id="noteModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-indigo-950 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="modalNoteTitle" class="font-bold text-base sm:text-lg">Study Capsule</h3>
+        <button type="button" onclick="closeNoteModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200" aria-label="Close Modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 max-h-[65vh] overflow-y-auto space-y-3 text-sm text-slate-700 dark:text-slate-200" id="modalNoteBody">
+        <!-- Populated by JS -->
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-3">
+        <span class="text-xs text-slate-500 dark:text-slate-400">AI SOLUTION SANKARAKHOL Study Hub</span>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="downloadCurrentNote()"
+            class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors">
+            Download .TXT Note
+          </button>
+          <button type="button" onclick="closeNoteModal()"
+            class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose Us / Institute Facilities -->
+  <section id="facilities" class="py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto space-y-3 mb-12">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300">
+          Why Sankarakhol Students Trust Us
+        </span>
+        <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+          Modern Infrastructure &amp; Student-First Learning
+        </h2>
+        <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300">
+          Bringing city-grade computer education and competitive CBT exam readiness right to the heart of Kandhamal district.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Facility 1 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Dedicated Desktop Lab</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Individual desktop systems with high-speed internet and power backup so every student gets uninterrupted daily practical time.
+          </p>
+        </div>
+
+        <!-- Facility 2 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-12 h-12 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Offline + Online CBT Simulator</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Practice on the exact exam interface used in Odisha Police, OSSSC, OSSC, and SSC exams—eliminating mouse-click hesitation on exam day.
+          </p>
+        </div>
+
+        <!-- Facility 3 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Bilingual Odia &amp; English Teaching</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Concepts explained clearly in both Odia and English so rural &amp; semi-urban students grasp technical and exam subjects effortlessly.
+          </p>
+        </div>
+
+        <!-- Facility 4 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Printed &amp; PDF Study Notes</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Topic-wise lab manuals, Odisha GK capsules, and previous year question compilations provided to all enrolled students.
+          </p>
+        </div>
+
+        <!-- Facility 5 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-12 h-12 rounded-xl bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Doubt Clearing &amp; Strategy</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Post-test score analysis, weak-area identification, and 1-on-1 mentorship to steadily improve your percentile every week.
+          </p>
+        </div>
+
+        <!-- Facility 6 -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xs">
+          <div class="w-12 h-12 rounded-xl bg-cyan-100 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-400 flex items-center justify-center mb-4">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-slate-900 dark:text-white">Affordable Fee &amp; Installments</h3>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+            Student-friendly fee structure with easy monthly installments so every deserving youth in Kandhamal can build a digital career.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admission Enquiry & Contact Section -->
+  <section id="contact" class="py-16 sm:py-20 bg-slate-100/80 dark:bg-slate-900/60 border-t border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <!-- Left 5 Cols: Center Info & Contact Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-950 text-blue-800 dark:text-blue-300">
+              Visit Our Campus
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
+              Start Your Learning Journey at Sankarakhol
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              Walk in for a free career counseling session, inspect our CBT computer lab, or attend a free demo class before enrolling.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Address Card -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-950 text-blue-700 dark:text-blue-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Institute Address</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                  AI SOLUTION SANKARAKHOL — Computer Learning Point<br />
+                  Main Road, Sankarakhol, Block: Chakapada,<br />
+                  Dist: Kandhamal, Odisha — 762014
+                </p>
+              </div>
+            </div>
+
+            <!-- Working Hours Card -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="M12 6v6l4 2" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Center &amp; Lab Timings</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                  <strong>Monday – Saturday:</strong> 7:00 AM to 6:30 PM<br />
+                  <strong>Sunday:</strong> 9:00 AM to 4:00 PM (Weekly CBT Mock Tests)
+                </p>
+              </div>
+            </div>
+
+            <!-- Direct Helpdesk Card -->
+            <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Student Admission Desk</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-0.5">
+                  Call / WhatsApp Counseling Available Daily<br />
+                  Email: <span class="font-medium text-blue-700 dark:text-amber-400">aisolutionsankarakhol@gmail.com</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 7 Cols: Interactive Admission & Free Demo Form -->
+        <div id="admission-form" class="lg:col-span-7">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-lg p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2 pb-5 border-b border-slate-100 dark:border-slate-800">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                  Admission &amp; Free Demo Registration
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+                  Fill in your details below to book a free lab demo or reserve your batch seat.
+                </p>
+              </div>
+              <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+                Free Demo Class
+              </span>
+            </div>
+
+            <form id="enquiryForm" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="studentName" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                    Student Full Name *
+                  </label>
+                  <input type="text" id="studentName" name="studentName" required placeholder="e.g., Subham Pradhan"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-amber-400" />
+                </div>
+
+                <div>
+                  <label for="studentPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                    Mobile / WhatsApp Number *
+                  </label>
+                  <input type="tel" id="studentPhone" name="studentPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-amber-400" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="courseInterest" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                    Course / Exam Interest *
+                  </label>
+                  <select id="courseInterest" name="courseInterest" required
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-amber-400">
+                    <option value="PGDCA (1 Year)">PGDCA (1 Year Diploma)</option>
+                    <option value="DCA (6 Months)">DCA (6 Months Diploma)</option>
+                    <option value="Tally Prime & GST (3 Months)">Tally Prime &amp; GST (3 Months)</option>
+                    <option value="MS Office, Typing & Digital Seva (2 Months)">MS Office, Typing &amp; Digital Seva</option>
+                    <option value="Mission Odisha Police (Constable & SI) + CBT">Mission Odisha Police (Constable &amp; SI) + CBT</option>
+                    <option value="OPSC ASO / OSSSC / OSSC Combined Batch">OPSC ASO / OSSSC / OSSC Combined Batch</option>
+                    <option value="Sunday CBT Mock Test Series Registration">Sunday CBT Mock Test Series Only</option>
+                    <option value="Sunday Free Mock Test Seat Booking">Sunday Free Mock Test Seat Booking</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="batchTiming" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                    Preferred Batch Timing
+                  </label>
+                  <select id="batchTiming" name="batchTiming"
+                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-amber-400">
+                    <option value="Morning Batch (7:30 AM - 9:30 AM)">Morning Batch (7:30 AM – 9:30 AM)</option>
+                    <option value="Day Batch (10:00 AM - 1:00 PM)">Day Batch (10:00 AM – 1:00 PM)</option>
+                    <option value="Evening Batch (3:30 PM - 6:00 PM)">Evening Batch (3:30 PM – 6:00 PM)</option>
+                    <option value="Sunday Special CBT Slot">Sunday Special CBT Mock Test Slot</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="studentVillage" class="block text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 mb-1.5">
+                  Village / Town &amp; Any Question (Optional)
+                </label>
+                <input type="text" id="studentVillage" name="studentVillage" placeholder="e.g., Sankarakhol / Linepada / Chakapada — Need info on fee installment"
+                  class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-blue-600 dark:focus:ring-amber-400" />
+              </div>
+
+              <button type="submit"
+                class="w-full py-3.5 px-6 rounded-xl bg-blue-700 hover:bg-blue-800 dark:bg-amber-500 dark:hover:bg-amber-400 text-white dark:text-slate-950 font-extrabold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+                <span>Submit Enquiry &amp; Book Free Demo</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </button>
+            </form>
+
+            <!-- Instant Confirmation Slip (Shown after submission) -->
+            <div id="enquiryConfirmation" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 space-y-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 text-emerald-800 dark:text-emerald-300 font-extrabold text-base">
+                  <svg class="w-5 h-5 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+                  </svg>
+                  <span>Enquiry Slip Generated!</span>
+                </div>
+                <span id="enquiryRefId" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded-md bg-emerald-200/80 dark:bg-emerald-900 text-emerald-900 dark:text-emerald-200">
+                  REF-0000
+                </span>
+              </div>
+              <p id="enquirySummaryText" class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"></p>
+              <div class="flex flex-wrap gap-2.5 pt-1">
+                <button type="button" onclick="copyEnquiryDetails()"
+                  class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition-colors">
+                  Copy Enquiry Slip to Share
+                </button>
+                <button type="button" onclick="resetEnquiryForm()"
+                  class="px-4 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold">
+                  Submit Another Enquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-900 flex items-center justify-center text-amber-400 font-extrabold">
+              AI
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-base text-white">AI SOLUTION SANKARAKHOL</div>
+              <div class="text-xs text-slate-400">Computer Learning Point &amp; Competitive Exam Hub</div>
+            </div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-md">
+            Empowering students of Sankarakhol and Kandhamal District with certified computer literacy (PGDCA, DCA, Tally Prime) and real-time Offline &amp; Online CBT mock test training for Odisha Government exams.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="md:col-span-3 space-y-2.5">
+          <h4 class="font-bold text-sm text-white uppercase tracking-wider">Quick Links</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li><a href="#courses" class="hover:text-amber-400 transition-colors">Computer Diplomas (PGDCA/DCA)</a></li>
+            <li><a href="#courses" class="hover:text-amber-400 transition-colors">Tally Prime &amp; GST</a></li>
+            <li><a href="#cbt-demo" class="hover:text-amber-400 transition-colors">Free Online CBT Demo</a></li>
+            <li><a href="#study-hub" class="hover:text-amber-400 transition-colors">Sunday Mock Test Notice</a></li>
+            <li><a href="#admission-form" class="hover:text-amber-400 transition-colors">Admission Enquiry</a></li>
+          </ul>
+        </div>
+
+        <!-- Exam Coverage -->
+        <div class="md:col-span-4 space-y-2.5">
+          <h4 class="font-bold text-sm text-white uppercase tracking-wider">CBT Exam Test Series</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-400">
+            <li>Mission Odisha Police (Constable &amp; SI)</li>
+            <li>OSSSC Combined Recruitment (RI, ARI, Amin, SFS)</li>
+            <li>OSSC CGL &amp; Computer Skill Practical</li>
+            <li>OPSC ASO &amp; SSB Odisha Mock Tests</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <div>
+          &copy; <span id="currentYear">2026</span> AI SOLUTION SANKARAKHOL — Computer Learning Point. All Rights Reserved.
+        </div>
+        <div>
+          Sankarakhol, Kandhamal, Odisha
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application JavaScript -->
+  <script>
+    // Set current year dynamically
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // ==========================================
+    // 1. EYE-CARE DARK MODE TOGGLE
+    // ==========================================
+    const themeToggleBtn = document.getElementById('themeToggle');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+
+    function applyTheme(isDark) {
+      if (isDark) {
+        document.documentElement.classList.add('dark');
+        sunIcon.classList.remove('hidden');
+        moonIcon.classList.add('hidden');
+      } else {
+        document.documentElement.classList.remove('dark');
+        sunIcon.classList.add('hidden');
+        moonIcon.classList.remove('hidden');
+      }
+    }
+
+    // Initialize theme from localStorage or system preference
+    const savedTheme = localStorage.getItem('ai_sankarakhol_theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDarkNow = !document.documentElement.classList.contains('dark');
+      applyTheme(isDarkNow);
+      localStorage.setItem('ai_sankarakhol_theme', isDarkNow ? 'dark' : 'light');
+      showToast(isDarkNow ? 'Eye-Care Dark Mode enabled' : 'Daylight Mode enabled');
+    });
+
+    // ==========================================
+    // 2. MOBILE MENU NAVIGATION
+    // ==========================================
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    document.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // ==========================================
+    // 3. CUSTOM TOAST NOTIFICATION HELPER
+    // ==========================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success'
+        ? 'bg-emerald-700 text-white border-emerald-500'
+        : 'bg-slate-900 text-white border-slate-700';
+
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${bgClass}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ==========================================
+    // 4. COURSE CATEGORY FILTERING & ENQUIRY PRE-FILL
+    // ==========================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const courseCards = document.querySelectorAll('.course-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Update active button styling
+        filterButtons.forEach(b => {
+          b.classList.remove('active', 'bg-blue-700', 'text-white');
+          b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-800');
+        });
+        btn.classList.add('active', 'bg-blue-700', 'text-white');
+        btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-700', 'dark:text-slate-200', 'border', 'border-slate-200', 'dark:border-slate-800');
+
+        const filter = btn.getAttribute('data-filter');
+        courseCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    function selectCourseForEnquiry(courseValue) {
+      const courseSelect = document.getElementById('courseInterest');
+      const admissionSection = document.getElementById('admission-form');
+
+      if (courseSelect) {
+        // Match option or add dynamically if needed
+        let found = false;
+        for (let i = 0; i < courseSelect.options.length; i++) {
+          if (courseSelect.options[i].value === courseValue) {
+            courseSelect.selectedIndex = i;
+            found = true;
+            break;
+          }
+        }
+        if (!found) {
+          const opt = new Option(courseValue, courseValue, true, true);
+          courseSelect.add(opt);
+        }
+      }
+
+      if (admissionSection) {
+        admissionSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setTimeout(() => {
+          document.getElementById('studentName')?.focus();
+        }, 600);
+      }
+      showToast(`Selected: ${courseValue}`);
+    }
+
+    // ==========================================
+    // 5. INTERACTIVE 5-QUESTION CBT SIMULATOR
+    // ==========================================
+    const cbtQuestions = [
+      {
+        subject: 'Computer Fundamentals',
+        question: 'Which keyboard shortcut is used to permanently delete a selected file without moving it to the Recycle Bin in Windows?',
+        options: ['Ctrl + Delete', 'Shift + Delete', 'Alt + Delete', 'Ctrl + Shift + D'],
+        correctIndex: 1,
+        explanation: 'Pressing Shift + Delete bypasses the Recycle Bin and permanently deletes the selected file or folder in Windows OS.'
+      },
+      {
+        subject: 'Odisha GK (Kandhamal)',
+        question: 'Which famous hill station in Kandhamal district is popularly known as the "Kashmir of Odisha"?',
+        options: ['Mahendragiri', 'Deomali', 'Daringbadi', 'Taptapani'],
+        correctIndex: 2,
+        explanation: 'Daringbadi in Kandhamal district sits at an altitude of ~3,000 ft and is widely celebrated as the "Kashmir of Odisha".'
+      },
+      {
+        subject: 'MS Excel & Office',
+        question: 'In MS Excel, every formula must begin with which symbol?',
+        options: ['# (Hash)', '@ (At)', '= (Equal to)', '$ (Dollar)'],
+        correctIndex: 2,
+        explanation: 'All formulas and functions in Microsoft Excel (such as =SUM(A1:A5)) must start with an Equal to (=) sign.'
+      },
+      {
+        subject: 'Odisha Police & Polity GK',
+        question: 'Who was the first Chief Minister of Odisha after Independence?',
+        options: ['Biju Patnaik', 'Harekrushna Mahatab', 'Nabakrushna Choudhuri', 'Biswanath Das'],
+        correctIndex: 1,
+        explanation: 'Dr. Harekrushna Mahatab served as the first Chief Minister of Odisha (1946–1950) and was known as "Utkal Keshari".'
+      },
+      {
+        subject: 'Internet & Cyber Security',
+        question: 'What does "HTTP" stand for in web addresses?',
+        options: [
+          'HyperText Transfer Protocol',
+          'High Tech Transmission Process',
+          'Hyperlink Text Terminal Program',
+          'Host Transfer Text Protocol'
+        ],
+        correctIndex: 0,
+        explanation: 'HTTP stands for HyperText Transfer Protocol, the foundational protocol used for transferring web pages over the Internet.'
+      }
+    ];
+
+    let currentQIndex = 0;
+    let userAnswers = new Array(cbtQuestions.length).fill(null);
+    let timerSeconds = 300; // 5 minutes
+    let timerInterval = null;
+
+    function startCBTTimer() {
+      clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitCBT();
+          return;
+        }
+        timerSeconds--;
+        const mins = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+        const secs = String(timerSeconds % 60).padStart(2, '0');
+        const timerEl = document.getElementById('cbtTimer');
+        if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    function renderCBTQuestion() {
+      const q = cbtQuestions[currentQIndex];
+      document.getElementById('qNumberBadge').textContent = `Question ${currentQIndex + 1} of ${cbtQuestions.length}`;
+      document.getElementById('qCategoryBadge').textContent = `Subject: ${q.subject}`;
+      document.getElementById('questionText').textContent = q.question;
+
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = '';
+
+      const selectedOpt = userAnswers[currentQIndex];
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+
+        let styleClasses = 'w-full text-left p-3.5 sm:p-4 rounded-xl border text-sm font-medium flex items-center gap-3 transition-all ';
+
+        if (selectedOpt === null) {
+          styleClasses += 'bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 hover:border-blue-600 dark:hover:border-amber-400 hover:bg-blue-50/40 dark:hover:bg-slate-800';
+        } else if (idx === q.correctIndex) {
+          styleClasses += 'bg-emerald-50 dark:bg-emerald-950/70 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold';
+        } else if (idx === selectedOpt && selectedOpt !== q.correctIndex) {
+          styleClasses += 'bg-rose-50 dark:bg-rose-950/70 border-rose-500 text-rose-900 dark:text-rose-200 font-bold';
+        } else {
+          styleClasses += 'bg-slate-50/60 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800 opacity-70';
+        }
+
+        btn.className = styleClasses;
+        btn.innerHTML = `
+          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${
+            selectedOpt !== null && idx === q.correctIndex
+              ? 'bg-emerald-600 text-white'
+              : selectedOpt === idx
+              ? 'bg-rose-600 text-white'
+              : 'bg-white dark:bg-slate-700 border border-slate-300 dark:border-slate-600'
+          }">${optionLabels[idx]}</span>
+          <span>${optText}</span>
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+
+      // Show explanation if answered
+      const expBox = document.getElementById('explanationBox');
+      if (selectedOpt !== null) {
+        expBox.classList.remove('hidden');
+        document.getElementById('explanationText').textContent = q.explanation;
+      } else {
+        expBox.classList.add('hidden');
+      }
+
+      // Prev / Next button states
+      document.getElementById('prevQBtn').disabled = currentQIndex === 0;
+      const nextBtn = document.getElementById('nextQBtn');
+      if (currentQIndex === cbtQuestions.length - 1) {
+        nextBtn.classList.add('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+      }
+
+      renderQuestionPalette();
+    }
+
+    function handleSelectOption(optionIdx) {
+      userAnswers[currentQIndex] = optionIdx;
+      renderCBTQuestion();
+    }
+
+    function navigateQuestion(step) {
+      const nextIdx = currentQIndex + step;
+      if (nextIdx >= 0 && nextIdx < cbtQuestions.length) {
+        currentQIndex = nextIdx;
+        renderCBTQuestion();
+      }
+    }
+
+    function renderQuestionPalette() {
+      const palette = document.getElementById('questionPalette');
+      palette.innerHTML = '';
+      let answeredCount = 0;
+
+      cbtQuestions.forEach((q, idx) => {
+        const ans = userAnswers[idx];
+        if (ans !== null) answeredCount++;
+
+        const pBtn = document.createElement('button');
+        pBtn.type = 'button';
+        pBtn.textContent = idx + 1;
+
+        let pClass = 'h-10 rounded-xl font-bold text-xs transition-all ';
+        if (idx === currentQIndex) {
+          pClass += 'bg-blue-700 text-white ring-2 ring-blue-400';
+        } else if (ans !== null && ans === q.correctIndex) {
+          pClass += 'bg-emerald-600 text-white';
+        } else if (ans !== null && ans !== q.correctIndex) {
+          pClass += 'bg-rose-600 text-white';
+        } else {
+          pClass += 'bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-blue-500';
+        }
+
+        pBtn.className = pClass;
+        pBtn.addEventListener('click', () => {
+          currentQIndex = idx;
+          renderCBTQuestion();
+        });
+        palette.appendChild(pBtn);
+      });
+
+      document.getElementById('answeredCounter').textContent = `${answeredCount} / ${cbtQuestions.length} Answered`;
+    }
+
+    function submitCBT() {
+      clearInterval(timerInterval);
+      let correct = 0;
+      let attempted = 0;
+
+      cbtQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] !== null) {
+          attempted++;
+          if (userAnswers[idx] === q.correctIndex) correct++;
+        }
+      });
+
+      const wrong = attempted - correct;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+
+      document.getElementById('finalScoreText').textContent = `${correct} / ${cbtQuestions.length}`;
+      document.getElementById('resCorrect').textContent = correct;
+      document.getElementById('resWrong').textContent = wrong;
+      document.getElementById('resAccuracy').textContent = `${accuracy}%`;
+
+      let feedback = '';
+      if (correct === 5) {
+        feedback = 'Outstanding! You have strong command over Computer Basics & Odisha GK. Join our Sunday Full-Length CBT Mock Test at Sankarakhol to benchmark your district rank.';
+      } else if (correct >= 3) {
+        feedback = 'Good effort! With regular weekly CBT practice and targeted revision at AI SOLUTION SANKARAKHOL, you can easily push your score above 90%.';
+      } else {
+        feedback = 'Great start! Practicing on a real computer interface regularly will boost your speed and confidence. Visit our Sankarakhol lab for a free demo session.';
+      }
+      document.getElementById('resultFeedbackText').textContent = feedback;
+
+      document.getElementById('cbtQuizBody').classList.add('hidden');
+      document.getElementById('cbtResultScreen').classList.remove('hidden');
+    }
+
+    function resetCBT() {
+      currentQIndex = 0;
+      userAnswers = new Array(cbtQuestions.length).fill(null);
+      timerSeconds = 300;
+      document.getElementById('cbtTimer').textContent = '05:00';
+      document.getElementById('cbtResultScreen').classList.add('hidden');
+      document.getElementById('cbtQuizBody').classList.remove('hidden');
+      renderCBTQuestion();
+      startCBTTimer();
+    }
+
+    // Initialize CBT Simulator on load
+    renderCBTQuestion();
+    startCBTTimer();
+
+    // ==========================================
+    // 6. STUDY HUB PREVIEW & DOWNLOAD NOTES
+    // ==========================================
+    const studyNotesData = {
+      shortcuts: {
+        title: '100 Essential Shortcut Keys & MS Office Commands',
+        filename: 'AI_Solution_Sankarakhol_MS_Office_Shortcuts.txt',
+        content: [
+          '1. Ctrl + C / Ctrl + V / Ctrl + X : Copy, Paste, and Cut selected items.',
+          '2. Ctrl + Z / Ctrl + Y : Undo and Redo last action.',
+          '3. Ctrl + Shift + N : Create a New Folder in Windows Explorer.',
+          '4. Windows Key + D : Minimize all windows and show Desktop.',
+          '5. Windows Key + L : Lock your PC immediately (Cyber Security habit).',
+          '6. MS Word — Ctrl + E : Center align text | Ctrl + J : Justify paragraph.',
+          '7. MS Word — F7 : Run Spelling & Grammar check.',
+          '8. MS Excel — Alt + = : AutoSum selected cells immediately.',
+          '9. MS Excel — Ctrl + ; : Insert current date | Ctrl + Shift + ; : Current time.',
+          '10. MS PowerPoint — F5 : Start Slide Show from beginning | Shift + F5 : From current slide.'
+        ]
+      },
+      odishagk: {
+        title: 'Kandhamal & Odisha Static GK Rapid Revision',
+        filename: 'AI_Solution_Sankarakhol_Odisha_GK_Capsule.txt',
+        content: [
+          '• District Headquarters of Kandhamal: Phulbani (Key towns: Sankarakhol, G. Udayagiri, Baliguda, Daringbadi, Tikabali).',
+          '• Famous GI Tag of Kandhamal: Kandhamal Haladi (Organic Turmeric) received GI Tag in 2019.',
+          '• Daringbadi: Known as the "Kashmir of Odisha", famous for pine forests, coffee gardens, and Mandasaru Valley.',
+          '• State Animal of Odisha: Sambar Deer | State Bird: Indian Roller (Bhadabhadalia).',
+          '• State Tree: Sacred Fig (Aswastha) | State Flower: Ashoka.',
+          '• Hirakud Dam: Built across River Mahanadi near Sambalpur — longest earthen dam in the world.',
+          '• Chilika Lake: Asia’s largest brackish water lagoon and first Indian wetland under the Ramsar Convention (1981).'
+        ]
+      },
+      tally: {
+        title: 'Tally Prime Voucher Keys & GST Slabs Guide',
+        filename: 'AI_Solution_Sankarakhol_Tally_Prime_Guide.txt',
+        content: [
+          '• F4 (Contra Voucher): Cash deposit into bank, cash withdrawal from bank, or bank-to-bank transfer.',
+          '• F5 (Payment Voucher): All cash or bank payments made by the business.',
+          '• F6 (Receipt Voucher): All cash or bank receipts received by the business.',
+          '• F7 (Journal Voucher): Non-cash adjustment entries, depreciation, and credit asset purchases.',
+          '• F8 (Sales Voucher): Cash and credit sales of goods/services.',
+          '• F9 (Purchase Voucher): Cash and credit purchases of trading goods.',
+          '• GST Types: CGST + SGST (Intra-state within Odisha) | IGST (Inter-state outside Odisha).'
+        ]
+      },
+      strategy: {
+        title: 'CBT Negative Marking & Time Management Blueprint',
+        filename: 'AI_Solution_Sankarakhol_CBT_Strategy.txt',
+        content: [
+          '• Round 1 (First 30 Mins): Attempt 100% sure-shot questions in GK, Computer Awareness, and Odia/English.',
+          '• Round 2 (Next 40 Mins): Solve Reasoning and Arithmetic questions using elimination and rough-sheet discipline.',
+          '• Round 3 (Final 15 Mins): Revisit "Marked for Review" questions only if you can eliminate at least 2 options.',
+          '• Avoid Blind Guessing: In exams with 0.25 or 0.50 negative marking, accuracy protects your normalization score.',
+          '• Mouse & Screen Habit: Practice at least 2 full CBT mock tests weekly at AI SOLUTION SANKARAKHOL lab.'
+        ]
+      }
+    };
+
+    let activeNoteKey = null;
+
+    function openNotePreview(noteKey) {
+      const note = studyNotesData[noteKey];
+      if (!note) return;
+      activeNoteKey = noteKey;
+
+      document.getElementById('modalNoteTitle').textContent = note.title;
+      const bodyEl = document.getElementById('modalNoteBody');
+      bodyEl.innerHTML = note.content
+        .map(line => `<div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700">${line}</div>`)
+        .join('');
+
+      document.getElementById('noteModal').classList.remove('hidden');
+    }
+
+    function closeNoteModal() {
+      document.getElementById('noteModal').classList.add('hidden');
+    }
+
+    function downloadCurrentNote() {
+      if (!activeNoteKey) return;
+      const note = studyNotesData[activeNoteKey];
+      const textContent = `AI SOLUTION SANKARAKHOL — Computer Learning Point & CBT Exam Hub\nSankarakhol, Kandhamal, Odisha\n============================================================\n${note.title}\n============================================================\n\n${note.content.join('\n\n')}\n\nVisit AI SOLUTION SANKARAKHOL for PGDCA, DCA, Tally Prime & Weekly CBT Mock Tests.`;
+
+      const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = note.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Study capsule downloaded!', 'success');
+    }
+
+    // Close modal when clicking backdrop
+    document.getElementById('noteModal').addEventListener('click', (e) => {
+      if (e.target.id === 'noteModal') closeNoteModal();
+    });
+
+    // ==========================================
+    // 7. ADMISSION ENQUIRY FORM & CLIPBOARD COPY
+    // ==========================================
+    const enquiryForm = document.getElementById('enquiryForm');
+    let latestEnquirySlipText = '';
+
+    enquiryForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('studentName').value.trim();
+      const phone = document.getElementById('studentPhone').value.trim();
+      const course = document.getElementById('courseInterest').value;
+      const timing = document.getElementById('batchTiming').value;
+      const village = document.getElementById('studentVillage').value.trim() || 'Sankarakhol Area';
+
+      const refNumber = 'AIS-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('enquiryRefId').textContent = refNumber;
+
+      latestEnquirySlipText =
+        `AI SOLUTION SANKARAKHOL — Enquiry Slip (${refNumber})\n` +
+        `Student Name: ${name}\n` +
+        `Mobile: ${phone}\n` +
+        `Course / Exam: ${course}\n` +
+        `Preferred Batch: ${timing}\n` +
+        `Location / Note: ${village}`;
+
+      document.getElementById('enquirySummaryText').textContent =
+        `Thank you, ${name}! Your free demo / admission enquiry for "${course}" (${timing}) has been recorded.\n\nReference ID: ${refNumber}\nShow this slip at AI SOLUTION SANKARAKHOL (Main Road, Sankarakhol) for your free lab demo session.`;
+
+      enquiryForm.classList.add('hidden');
+      document.getElementById('enquiryConfirmation').classList.remove('hidden');
+      showToast('Enquiry submitted! Free demo slip generated.', 'success');
+    });
+
+    function copyEnquiryDetails() {
+      if (!latestEnquirySlipText) return;
+      const tempTextArea = document.createElement('textarea');
+      tempTextArea.value = latestEnquirySlipText;
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Enquiry slip copied to clipboard!', 'success');
+      } catch (err) {
+        showToast('Unable to copy automatically. Please screenshot your slip.');
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    function resetEnquiryForm() {
+      enquiryForm.reset();
+      document.getElementById('enquiryConfirmation').classList.add('hidden');
+      enquiryForm.classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
